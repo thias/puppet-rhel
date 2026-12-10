@@ -1,3 +1,5 @@
+* Support IPv6 in firewall::notrack.
+
 #### 2025-08-28 - 1.1.1
 * Add rhel::systemd::service_d to make service overrides easier.
 

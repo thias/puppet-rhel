@@ -6,6 +6,7 @@ define rhel::firewall::notrack (
   $port      = undef,
   $proto     = 'tcp',
   $outbound  = false,
+  Enum['iptables','ip6tables'] $protocol = 'iptables',
 ) {
 
   Firewall {
@@ -16,25 +17,29 @@ define rhel::firewall::notrack (
   }
   if $outbound {
     firewall { "${title} in":
-      chain   => 'PREROUTING',
-      sport   => $port,
-      iniface => $iface,
+      chain    => 'PREROUTING',
+      sport    => $port,
+      iniface  => $iface,
+      protocol => $protocol,
     }
     firewall { "${title} out":
       chain    => 'OUTPUT',
       dport    => $port,
       outiface => $iface,
+      protocol => $protocol,
     }
   } else {
     firewall { "${title} in":
-      chain   => 'PREROUTING',
-      dport   => $port,
-      iniface => $iface,
+      chain    => 'PREROUTING',
+      dport    => $port,
+      iniface  => $iface,
+      protocol => $protocol,
     }
     firewall { "${title} out":
       chain    => 'OUTPUT',
       sport    => $port,
       outiface => $iface,
+      protocol => $protocol,
     }
   }
 }
