@@ -1,3 +1,4 @@
+#### 2026-12-10 - 1.1.2
 * Support IPv6 in firewall::notrack.
 
 #### 2025-08-28 - 1.1.1
